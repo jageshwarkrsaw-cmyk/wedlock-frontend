@@ -149,9 +149,9 @@ const Contact = () => {
                 <input type="checkbox" id="marketing" className="mr-2" />
                 <label htmlFor="marketing" className="text-gray-700">
                   Email me occasional news and offers from Wedlock. I can unsubscribe at any time.{" "}
-                  <Link to={"/privacy-policy"} className="text-blue-500 underline">
+                  {/* <Link to={"/privacy-policy"} className="text-blue-500 underline">
                     Privacy Policy 
-                  </Link>.
+                  </Link>. */}
                 </label>
               </div>
               <p className="mb-2 text-[#475467]">We use the details you give us here only to answer your enquiry. We keep enquiries for 12 months and then delete them. Our Privacy Policy explains how to access, correct or delete your information, or make a complaint.</p>

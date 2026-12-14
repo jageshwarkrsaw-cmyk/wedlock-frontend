@@ -201,6 +201,9 @@ const Navbar: React.FC = () => {
             <Link to="/faqs" className="py-1 text-white"
               onClick={toggleSidebar}>Help</Link>
 
+               <Link to="/blogs" className="py-1 text-white"
+              onClick={toggleSidebar}>Blogs</Link>
+
 
             <Link to="/contact-us" className="py-1 text-white"
               onClick={toggleSidebar}>Contact Us</Link>

@@ -115,6 +115,11 @@ const Footer = () => {
                   FAQs
                 </Link>
               </li>
+               <li>
+                <Link to="/blogs" className="hover:text-[#007EAF]">
+                  Blogs
+                </Link>
+              </li>
               <li>
                 <Link to="/contact-us" className="hover:text-[#007EAF]">
                   Contact Us
