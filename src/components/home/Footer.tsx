@@ -117,7 +117,7 @@ const Footer = () => {
               </li>
                <li>
                 <Link to="/blogs" className="hover:text-[#007EAF]">
-                  Blogs
+                  Blog
                 </Link>
               </li>
               <li>

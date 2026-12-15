@@ -116,7 +116,7 @@ const Navbar: React.FC = () => {
                   <Link to="/about-us" className="text-[20px]" >About Us</Link>
                 </li>
                 <li>
-                  <Link to="/blogs" className="text-[20px]" >Blogs</Link>
+                  <Link to="/blogs" className="text-[20px]" >Blog</Link>
                 </li>
                  <li>
                   <Link to="/contact-us" className="text-[20px]" >Contact Us</Link>
@@ -174,6 +174,13 @@ const Navbar: React.FC = () => {
             >
               Mission
             </Link>
+
+            <Link to="/services" className="py-1 text-white"
+              onClick={toggleSidebar}>Services</Link>
+
+            <Link to="/subscription-tiers" className="py-1 text-white"
+              onClick={toggleSidebar}>Subscription Tiers</Link>
+
             <Link
               to="/advice"
               className="py-1 text-white"
@@ -189,21 +196,11 @@ const Navbar: React.FC = () => {
               Help
             </Link> */}
 
-
-            <Link to="/services" className="py-1 text-white"
-              onClick={toggleSidebar}>Services</Link>
-
-
-            <Link to="/subscription-tiers" className="py-1 text-white"
-              onClick={toggleSidebar}>Subscription Tiers</Link>
-
+               <Link to="/blogs" className="py-1 text-white"
+              onClick={toggleSidebar}>Blog</Link>
 
             <Link to="/faqs" className="py-1 text-white"
               onClick={toggleSidebar}>Help</Link>
-
-               <Link to="/blogs" className="py-1 text-white"
-              onClick={toggleSidebar}>Blogs</Link>
-
 
             <Link to="/contact-us" className="py-1 text-white"
               onClick={toggleSidebar}>Contact Us</Link>

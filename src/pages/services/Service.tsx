@@ -7,7 +7,7 @@ const Service = () => {
   return (
     <div className="flex flex-col">
       <div className="pt-20 pb-4 md:pt-16 md:pb-16 space-y-8">
-        <img src={serviceImg} className="h-fit w-full" alt="Wedlock Matrimonial Services" />
+        <img src={serviceImg} className="md:h-fit w-full" alt="Wedlock Matrimonial Services" />
       </div>
 
       <div className="px-4 py-4 flex md:flex-row flex-col gap-7">
