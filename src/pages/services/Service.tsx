@@ -7,7 +7,7 @@ const Service = () => {
   return (
     <div className="flex flex-col">
       <div className="pt-20 pb-4 md:pt-16 md:pb-16 space-y-8">
-        <img src={serviceImg} className="md:h-fit w-full" alt="Wedlock Matrimonial Services" />
+        <img src={serviceImg} className="md:h-fit w-full md:py-4" alt="Wedlock Matrimonial Services" />
       </div>
 
       <div className="px-4 py-4 flex md:flex-row flex-col gap-7">
@@ -71,7 +71,7 @@ const Service = () => {
           </p>
 
           <p className="pb-4">
-            Unlike a traditional marriage agency Melbourne families might once have visited in person, our platform lets you create a profile, browse partners, shortlist the ones you like, and talk to them from anywhere. For members who want more personal help, Wedlock also runs an introductions service that works the way a marriage agency Australia wide would, with a person handling the search rather than a list.
+            Unlike a traditional marriage agency that Australian families might once have visited in person, our platform lets you create a profile, browse partners, shortlist the ones you like, and talk to them from anywhere. For members who want more personal help, Wedlock also runs an introductions service that works the way a marriage agency Australia wide would, with a person handling the search rather than a list.
           </p>
 
           <p className="pb-4">

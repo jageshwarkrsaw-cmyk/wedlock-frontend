@@ -81,8 +81,28 @@ const Footer = () => {
           <div className="mt-3">
             <ul className="font-Proxima-Nova-Regular space-y-2">
               <li>
+                <Link
+                  to="/about-us"
+                  className="hover:text-[#007EAF]"
+                >
+                  About Us
+                </Link>
+              </li>
+              <li>
                 <Link to="/mission" className="hover:text-[#007EAF]">
                   Mission
+                </Link>
+              </li>
+
+              <li>
+                <Link to="/services" className="hover:text-[#007EAF]">
+                  Services
+                </Link>
+              </li>
+              
+              <li>
+                <Link to="/subscription-tiers" className="hover:text-[#007EAF]">
+                  Subscription Tiers
                 </Link>
               </li>
               <li>
@@ -90,16 +110,7 @@ const Footer = () => {
                   Advice
                 </Link>
               </li>
-              <li>
-                <Link to="/services" className="hover:text-[#007EAF]">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/subscription-tiers" className="hover:text-[#007EAF]">
-                  Subscription Tiers
-                </Link>
-              </li>
+              
               {/* <li>
                 <Link to="/help" className="hover:text-[#007EAF]">
                   Help
@@ -110,14 +121,15 @@ const Footer = () => {
                   FAQs
                 </Link>
               </li> */}
-               <li>
-                <Link to="/faqs" className="hover:text-[#007EAF]">
-                  FAQs
-                </Link>
-              </li>
+               
                <li>
                 <Link to="/blogs" className="hover:text-[#007EAF]">
                   Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/faqs" className="hover:text-[#007EAF]">
+                  Help
                 </Link>
               </li>
               <li>
@@ -134,13 +146,11 @@ const Footer = () => {
 
             <ul className="font-Proxima-Nova-Regular space-y-2">
               <li>
-                <Link
-                  to="/about-us"
-                  className="hover:text-[#007EAF]"
-                >
-                  About Us
+                <Link to="/safety" className="hover:text-[#007EAF]">
+                  Safety
                 </Link>
               </li>
+
               <li>
                 <Link
                   to="/community-guidelines"
@@ -155,6 +165,7 @@ const Footer = () => {
                   Terms and Conditions
                 </Link>
               </li>
+              
               <li>
                 <Link to="/privacy-policy" className="hover:text-[#007EAF]">
                   Privacy Policy
@@ -165,11 +176,9 @@ const Footer = () => {
                   Cookies Policy
                 </Link>
               </li>
-               <li>
-                <Link to="/safety" className="hover:text-[#007EAF]">
-                  Safety
-                </Link>
-              </li>
+
+              
+               
             </ul>
           </div>
 

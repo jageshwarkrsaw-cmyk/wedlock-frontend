@@ -7,8 +7,8 @@ import FAQ from '../../components/faqs/Faqs';
 const Faqs = () => {
   return (
     <div className=" font-Proxima-Nova-Regular z-10">
-      {/*<div className="flex flex-col items-center justify-center py-12 gap-9 bg-[#E6F2F7] px-[16px]"> */}
-        {/* <span className="text-blue-600 ">FAQs</span> */}
+      <div className="flex flex-col items-center justify-center py-12 gap-9 bg-[#E6F2F7] px-[16px]">
+        <span className="text-blue-600 ">FAQs</span>
         {/* <h1 className="text-5xl font-semibold mt-4">FAQs</h1> */}
         {/* <h4 className="text-[#475467]">Have questions? We’re here to help.</h4> */}
         {/* <div className="flex items-center border-2 border-[#D0D5DD] rounded h-10 w-60 bg-white">
@@ -19,7 +19,7 @@ const Faqs = () => {
             placeholder="Search"
           />
         </div> */}
-      {/*</div>*/}
+      </div>
 
       {/* <div className="grid grid-cols-1 md:grid-cols-3  gap-8 bg-[#F5F4F4] px-4  md:px-20 py-10 card_container">
         <div className="flex flex-col items-center justify-center gap-8 faqs_card">
@@ -94,7 +94,6 @@ const Faqs = () => {
       </div> */}
 
       <FAQ /> 
-      
       <div className="py-20 text-center bg-[#F5F4F4] space-y-8">
         <p className="font-bold">Still have questions?</p>
         <p className='text-[#475467] pb-5 '>Can’t find the answer you’re looking for? Please chat to our friendly team.</p>
