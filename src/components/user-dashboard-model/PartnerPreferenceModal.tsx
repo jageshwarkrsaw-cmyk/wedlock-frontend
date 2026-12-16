@@ -48,7 +48,13 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
 
   useEffect(() => {
     if (initialValues) {
-      form.setFieldsValue(initialValues);
+      const [from, to] = String(initialValues.lookingPartnerAge || "").split("-");
+      form.setFieldsValue({
+        ...initialValues,
+        age: initialValues.age ? Number(initialValues.age) : undefined,
+        partnerAgeFrom: from || undefined,
+        partnerAgeTo: to || undefined,
+      });
     }
   }, [initialValues, form]);
 
@@ -61,7 +67,15 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
     }
   }, [user]);
 
-  const handleFormSubmit = async (values: any) => {
+  const handleFormSubmit = async (rawValues: any) => {
+    const { partnerAgeFrom, partnerAgeTo, ...values } = rawValues;
+    if (partnerAgeFrom && partnerAgeTo) {
+      if (Number(partnerAgeFrom) > Number(partnerAgeTo)) {
+        toast.error("Partner age: 'From' cannot be higher than 'To'");
+        return;
+      }
+      values.lookingPartnerAge = `${partnerAgeFrom}-${partnerAgeTo}`;
+    }
     // Exactly 9 fields allowed by backend
     const allowedFields = [
       'gender',
@@ -110,18 +124,22 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
     title: styles["my-modal-title"],
   };
 
-  // Exactly matching backend specified values
-  const genderOptions = ["Male", "Female"];
-  const lookingForOptions = ["Never Married", "Divorced", "Widowed", "Awaiting Divorced"];
-  const weddingGoalOptions = ["Within 1 year", "Within 2 years", "Not decided"];
-  const livingInAustraliaOptions = ["Yes", "No"];
-  const horoscopeOptions = ["Yes", "No"];
-  const castReligionMatterOptions = ["Doesn't Matter", "Matter"];
-  
-  const ageRangeOptions = ["18-25", "26-30", "31-35", "36-40", "41-45", "46-50", "51-55", "56-60", "61-70"];
+  // Same options as the signup questionnaire (MultistepForm), so saved answers always match
+  const genderOptions = ["Man", "Woman", "Non-binary"];
+  const lookingForOptions = ["Man", "Woman", "Non-binary"];
+  const weddingGoalOptions = [
+    "Serious to get married soon",
+    "Should understand each other first",
+    "Not sure, just browsing",
+  ];
+  const livingInAustraliaOptions = ["Yes", "No", "Doesn't matter"];
+  const horoscopeOptions = ["It's a must", "Doesn't matter", "Prefer not to say"];
+  const castReligionMatterOptions = ["It's a must", "Doesn't matter", "Prefer not to say"];
+
+  const ageOptions = Array.from({ length: 85 - 18 + 1 }, (_, i) => String(i + 18));
   const hobbyOptions = [
     'Collecting', 'Cinema', 'Theater', 'Dancing', 'Cooking', 'Carpentry',
-    'Pottery', 'Music', 'Photography', 'Sports', 'Art', 'Craft', 'History', 'Literature'
+    'Pottery', 'Music', 'Photography', 'Sports', 'Art', 'Craft', 'History', 'Literature', 'None'
   ];
 
   return (
@@ -160,7 +178,7 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
           Edit Partner Preferences
         </h2>
         <p className="text-gray-500">
-          Update your criteria exactly as required by the backend.
+          Update your details and what you are looking for in a partner.
         </p>
       </div>
 
@@ -184,12 +202,12 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
               </Col>
               <Col span={12}>
                 <Form.Item name="age" label={<span className="font-semibold">My Age</span>}>
-                  <InputNumber min={18} max={100} className="w-full" placeholder="Enter Age" />
+                  <InputNumber min={18} max={85} className="w-full" placeholder="Enter Age" />
                 </Form.Item>
               </Col>
 
               <Col span={12}>
-                <Form.Item name="lookingFor" label={<span className="font-semibold">Looking For (Marital Status)</span>}>
+                <Form.Item name="lookingFor" label={<span className="font-semibold">Looking For</span>}>
                   <Select placeholder="Select Preference">
                     {lookingForOptions.map(opt => (
                       <Select.Option key={opt} value={opt}>{opt}</Select.Option>
@@ -198,12 +216,24 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item name="lookingPartnerAge" label={<span className="font-semibold">Partner Age Range</span>}>
-                   <Select placeholder="Select Age Range">
-                    {ageRangeOptions.map(opt => (
-                      <Select.Option key={opt} value={opt}>{opt}</Select.Option>
-                    ))}
-                  </Select>
+                <Form.Item label={<span className="font-semibold">Partner Age Range</span>} style={{ marginBottom: 0 }}>
+                  <div className="flex items-start gap-2">
+                    <Form.Item name="partnerAgeFrom" className="flex-1">
+                      <Select placeholder="From">
+                        {ageOptions.map(opt => (
+                          <Select.Option key={opt} value={opt}>{opt}</Select.Option>
+                        ))}
+                      </Select>
+                    </Form.Item>
+                    <span className="pt-1">to</span>
+                    <Form.Item name="partnerAgeTo" className="flex-1">
+                      <Select placeholder="To">
+                        {ageOptions.map(opt => (
+                          <Select.Option key={opt} value={opt}>{opt}</Select.Option>
+                        ))}
+                      </Select>
+                    </Form.Item>
+                  </div>
                 </Form.Item>
               </Col>
               <Col span={12}>
@@ -217,7 +247,7 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
               </Col>
               <Col span={12}>
                 <Form.Item name="livingInAustralia" label={<span className="font-semibold">Living in Australia?</span>}>
-                  <Select placeholder="Select Yes/No">
+                  <Select placeholder="Select Option">
                     {livingInAustraliaOptions.map(opt => (
                       <Select.Option key={opt} value={opt}>{opt}</Select.Option>
                     ))}
@@ -226,7 +256,7 @@ const PartnerPreferenceModal: React.FC<PartnerPreferenceModalProps> = ({
               </Col>
               <Col span={12}>
                 <Form.Item name="horoscopeMatch" label={<span className="font-semibold">Horoscope Match?</span>}>
-                  <Select placeholder="Select Yes/No">
+                  <Select placeholder="Select Option">
                     {horoscopeOptions.map(opt => (
                       <Select.Option key={opt} value={opt}>{opt}</Select.Option>
                     ))}
