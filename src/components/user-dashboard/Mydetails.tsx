@@ -985,7 +985,7 @@ return (
    </div>
 
    <div className="mt-6 px-6 max-md:px-5">
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-12 gap-y-6">
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-4 xl:gap-x-12 gap-y-6">
 {/* Row 1 */}
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Looking For</div>
