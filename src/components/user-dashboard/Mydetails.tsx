@@ -990,7 +990,7 @@ return (
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Looking For</div>
    <div className="mt-2 justify-center">
-      <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+      <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.lookingFor || "Not Specified"}
       </span>
    </div>
@@ -999,7 +999,7 @@ return (
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Age Range</div>
    <div className="mt-2 justify-center">
-      <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+      <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.lookingPartnerAge ? `${preferencesData?.preferences?.lookingPartnerAge} Years` : "Not Specified"}
       </span>
    </div>
@@ -1007,7 +1007,7 @@ return (
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Wedding Goals</div>
    <div className="mt-2 justify-center">
-      <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+      <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.weddingGoals || "Not Specified"}
       </span>
    </div>
@@ -1016,7 +1016,7 @@ return (
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Gender</div>
    <div className="mt-2 justify-center">
-      <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+      <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.gender || "Not Specified"}
       </span>
    </div>
@@ -1024,7 +1024,7 @@ return (
 <div className="border-b border-gray-50 pb-2">
    <div className="text-slate-600 font-medium">Age</div>
    <div className="mt-2 justify-center">
-      <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+      <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.age ? `${preferencesData?.preferences?.age} Years` : "Not Specified"}
       </span>
    </div>
@@ -1032,7 +1032,7 @@ return (
          <div className="border-b border-gray-50 pb-2">
             <div className="text-slate-600 font-medium">Living in Australia?</div>
 <div className="mt-2 justify-center">
-    <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+    <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.livingInAustralia || "Not Specified"}
     </span>
   </div>
@@ -1043,7 +1043,7 @@ return (
          <div className="border-b border-gray-50 pb-2">
             <div className="text-slate-600 font-medium">Horoscope Match</div>
 <div className="mt-2 justify-center">
-    <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+    <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.horoscopeMatch || "Not Specified"}
     </span>
   </div>
@@ -1053,7 +1053,7 @@ return (
          <div className="border-b border-gray-50 pb-2">
             <div className="text-slate-600 font-medium">Caste/Religion Matter?</div>
 <div className="mt-2 justify-center">
-    <span className="inline-block rounded-full bg-gray-200 px-3 py-1.5 text-md">
+    <span className="inline-block max-w-full break-words rounded-2xl bg-gray-200 px-3 py-1.5 text-md">
       {preferencesData?.preferences?.castReligionMatterOrNot || "Not Specified"}
     </span>
   </div>
