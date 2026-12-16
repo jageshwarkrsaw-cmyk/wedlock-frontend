@@ -34,6 +34,7 @@ import { auth } from "../../../utils/firebaseConfig";
 import ContactNumberView from "./ContactNumberView";
 import { useGetPreferencesQuery } from "../../Redux/Api/preferences.api";
 import PartnerPreferenceModal from "../user-dashboard-model/PartnerPreferenceModal";
+import InterestHobbiesModal from "../user-dashboard-model/InterestHobbiesModal";
 import { useGetMyConnectionsQuery, useGetSentConnectionRequestsQuery } from "../../Redux/Api/connection.api";
 import MyConnectionsModal from "../user-dashboard-model/MyConnectionsModal";
 import SentRequestsModal from "../user-dashboard-model/SentRequestsModal";
@@ -77,6 +78,7 @@ setIsLocationBackground(myDetails.toggleStatus.location_details);
 }, [myDetails]); // Runs whenever `myDetails` updates
 const [Percentage, setProfilePercentage] = useState(0);
 const [managePhotosOpen, setManagePhotosOpen] = useState(false);
+const [hobbiesModalOpen, setHobbiesModalOpen] = useState(false);
 // const [genderModalOpen, setGenderModalOpen] = useState(false);
 // const [newGender, setNewGender] = useState<string>("Man");
 // const [updateGender, { isLoading: isGenderSaving }] = useUpdateGenderMutation();
@@ -1154,20 +1156,23 @@ return (
       >
       <div className="flex items-center justify-between">
          Interests & Hobbies
+         <button
+            type="button"
+            aria-label="Edit interests and hobbies"
+            className="text-xl text-[#007EAF]"
+            onClick={() => setHobbiesModalOpen(true)}
+            >
+            <FaEdit />
+         </button>
+         <InterestHobbiesModal
+            isVisible={hobbiesModalOpen}
+            onClose={() => setHobbiesModalOpen(false)}
+            initialHobbies={Array.isArray(myDetails?.interest_and_hobbies) ? myDetails.interest_and_hobbies : []}
+            onSaved={() => { refetchMyDetails(); }}
+            />
       </div>
    </div>
    <div className="flex flex-col px-6 max-md:px-5">
-      <div className="flex flex-wrap gap-2">
-         {preferencesData?.preferences?.interest_and_hobbies?.length > 0 ? (
-         preferencesData.preferences.interest_and_hobbies.map((hobby: string) => (
-         <span key={hobby} className="bg-cyan-50 text-cyan-700 px-3 py-1 rounded-full text-sm font-medium border border-cyan-100">
-         {hobby}
-         </span>
-         ))
-         ) : (
-         <div></div>
-         )}
-      </div>
       <div className="mt-4 flex  gap-2.5 whitespace-nowrap  capitalize tracking-wide max-md:pr-5 flex-wrap">
          {myDetails?.interest_and_hobbies?.map(
          (interest: string) => (

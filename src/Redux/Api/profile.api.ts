@@ -31,6 +31,15 @@ export interface ProfilePercentage {
       }),
     }),
 
+    updateInterestAndHobbies: builder.mutation({
+      query: (data) => ({
+        url: 'profile/updateInterstAndHobbies',
+        method: 'PUT',
+        body: data,
+      }),
+      invalidatesTags: ['Preferences'],
+    }),
+
     updateFamilyDetails: builder.mutation({
       query: (data) => ({
         url: 'profile/updateFamilyDetails',
@@ -149,7 +158,7 @@ removeSensitiveInformation: builder.mutation<void, { fields?: string[] } | void>
 
  export const { useMyDetailsQuery,useUpdateEducationAndFinancialDetailsMutation,
   useUpdateFamilyDetailsMutation,useUpdateLocationDetailsMutation,
-  useUpdatePersonalBackgroundMutation,useUpdatePersonalDetailsMutation,useUpdateGenderMutation,
+  useUpdatePersonalBackgroundMutation,useUpdatePersonalDetailsMutation,useUpdateInterestAndHobbiesMutation,useUpdateGenderMutation,
   useUpdateReligiousBackgroundMutation,useGetProfilesQuery,useUserByidMutation 
   ,useFilterProflesMutation,useFilterFieldCountQuery,useGetUserImageQuery,
   useGetProfilePercentageQuery,useContactNumberByUserIdQuery,useUpdateContactNumberMutation,

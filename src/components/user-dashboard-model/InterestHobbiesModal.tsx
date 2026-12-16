@@ -1,166 +1,100 @@
-import React, { useState } from "react";
-import { Modal, Tag, Input, Button } from "antd";
-import { PlusOutlined } from "@ant-design/icons";
-import { createStyles } from "antd-style";
+import React, { useEffect, useState } from "react";
+import { Modal, Button } from "antd";
+import { toast } from "sonner";
+import { useUpdateInterestAndHobbiesMutation } from "../../Redux/Api/profile.api";
 
-const useStyle = createStyles(({ token }) => ({
-  "my-modal-body": {
-    background: token.blue1,
-    padding: token.paddingSM,
-  },
-  "my-modal-mask": {
-    boxShadow: `inset 0 0 15px #fff`,
-  },
-  "my-modal-header": {
-    borderBottom: `1px dotted ${token.colorPrimary}`,
-  },
-  "my-modal-footer": {
-    color: token.colorPrimary,
-  },
-  "my-modal-content": {
-    border: "1px solid #333",
-  },
-  "my-modal-title": {
-    color: "#007EAF",
-  },
-}));
-
-const modalStyles = {
-  header: {
-    borderRadius: 0,
-  },
-  mask: {
-    backdropFilter: "blur(10px)",
-  },
-  content: {
-    boxShadow: "0 0 30px #999",
-  },
-};
+// Same options as the signup questionnaire (MultistepForm/Question11)
+const HOBBY_OPTIONS = [
+  "Sports", "Photography", "Dancing", "Theater", "Literature", "Art", "Music",
+  "Cooking", "Cinema", "History", "Craft", "Pottery", "Carpentry", "Collecting", "None",
+];
 
 interface InterestHobbiesModalProps {
   isVisible: boolean;
   onClose: () => void;
+  initialHobbies?: string[];
+  onSaved?: () => void;
 }
 
 const InterestHobbiesModal: React.FC<InterestHobbiesModalProps> = ({
   isVisible,
   onClose,
+  initialHobbies = [],
+  onSaved,
 }) => {
-  const { styles } = useStyle();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [updateHobbies, { isLoading }] = useUpdateInterestAndHobbiesMutation();
 
-  const classNames = {
-    mask: styles["my-modal-mask"],
-    header: styles["my-modal-header"],
-    footer: styles["my-modal-footer"],
-    content: styles["my-modal-content"],
-    title: styles["my-modal-title"],
+  // start from the saved hobbies each time the modal opens
+  useEffect(() => {
+    if (isVisible) setSelected(initialHobbies.filter((h) => HOBBY_OPTIONS.includes(h)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVisible]);
+
+  const toggle = (hobby: string) => {
+    setSelected((prev) => {
+      if (hobby === "None") return prev.includes("None") ? [] : ["None"]; // "None" excludes the rest
+      const withoutNone = prev.filter((h) => h !== "None");
+      return withoutNone.includes(hobby) ? withoutNone.filter((h) => h !== hobby) : [...withoutNone, hobby];
+    });
   };
 
-  const [tags, setTags] = useState([
-    "Photographie",
-    "Cinema",
-    "Technologie",
-    "Musique",
-    "Sport",
-    "Voyages",
-    "Lecture",
-    "Théâtre",
-  ]);
-  const [inputVisible, setInputVisible] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-
-  const handleClose = (removedTag: string) => {
-    setTags(tags.filter((tag) => tag !== removedTag));
-  };
-
-  const showInput = () => {
-    setInputVisible(true);
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
-  };
-
-  const handleInputConfirm = () => {
-    if (inputValue && !tags.includes(inputValue)) {
-      setTags([...tags, inputValue]);
+  const handleSave = async () => {
+    if (selected.length === 0) {
+      toast.error("Please select at least one option");
+      return;
     }
-    setInputVisible(false);
-    setInputValue("");
-  };
-
-  const tagInputStyle: React.CSSProperties = {
-    width: 78,
-    verticalAlign: "top",
-  };
-
-  const tagStyle: React.CSSProperties = {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "8px",
-    borderRadius: "25px",
-    height: "2.5rem",
-    fontSize: "1rem",
-    backgroundColor: "#E6E8EC",
-    textAlign: "center",
-    padding: "0 10px",
-  };
-  const containerStyle: React.CSSProperties = {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
+    try {
+      await updateHobbies({ hobbies: selected }).unwrap();
+      toast.success("Interests & hobbies updated successfully!");
+      onSaved?.();
+      onClose();
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to update interests & hobbies");
+    }
   };
 
   return (
-    <div className="flex items-center">
-      <Modal
-        open={isVisible}
-        onCancel={onClose}
-        wrapClassName="my-modal-content"
-        classNames={classNames}
-        styles={modalStyles}
-        title={
-          <span className={styles["my-modal-title"]}>Interest and Hobbies</span>
-        }
-        footer={[
-          <Button key="back" onClick={onClose}>
-            Cancel
-          </Button>,
-          <Button key="submit" type="primary" onClick={onClose}>
+    <Modal
+      open={isVisible}
+      onCancel={onClose}
+      centered
+      title={<span style={{ color: "#007EAF" }}>Interests & Hobbies</span>}
+      footer={
+        <div className="flex justify-end gap-3">
+          <Button onClick={onClose}>Cancel</Button>
+          <Button
+            type="primary"
+            loading={isLoading}
+            onClick={handleSave}
+            className="border-none bg-[#007EAF]"
+          >
             Save
-          </Button>,
-        ]}
-        centered
-      >
-        <div style={containerStyle}>
-          {tags.map((tag) => (
-            <Tag key={tag} onClose={() => handleClose(tag)} style={tagStyle}>
-              {tag}
-            </Tag>
-          ))}
-          {inputVisible && (
-            <Input
-              type="text"
-              size="small"
-              style={tagInputStyle}
-              value={inputValue}
-              onChange={handleInputChange}
-              onBlur={handleInputConfirm}
-              onPressEnter={handleInputConfirm}
-            />
-          )}
-          {!inputVisible && (
-            <Tag
-              onClick={showInput}
-              className="site-tag-plus h-2rem flex items-center rounded-3xl border-[#0B63E5] px-4 text-center text-lg text-[#0B63E5]"
-            >
-              <PlusOutlined className="text-sm" /> Add
-            </Tag>
-          )}
+          </Button>
         </div>
-      </Modal>
-    </div>
+      }
+    >
+      <p className="mb-4 text-[#475467]">Select all that apply.</p>
+      <div className="flex flex-wrap gap-3">
+        {HOBBY_OPTIONS.map((hobby) => {
+          const active = selected.includes(hobby);
+          return (
+            <button
+              key={hobby}
+              type="button"
+              onClick={() => toggle(hobby)}
+              className={`rounded-full border px-4 py-1.5 font-medium transition-colors ${
+                active
+                  ? "border-[#007EAF] bg-[#007EAF] text-white"
+                  : "border-gray-300 bg-white text-slate-800 hover:border-[#007EAF]"
+              }`}
+            >
+              {hobby}
+            </button>
+          );
+        })}
+      </div>
+    </Modal>
   );
 };
 
