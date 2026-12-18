@@ -8,8 +8,8 @@ export interface SeoData {
 }
 
 export const DEFAULT_SEO: SeoData = {
-  title: "Best Matrimonial Sites in Australia | Indian Matrimonial Sites",
-  description: "Explore trusted Indian matrimonial sites in Australia with Wedlock. Discover genuine profiles, meaningful matches and community-based matchmaking. Join free today!",
+  title: "Matrimonial Site in Australia - Not a Dating App",
+  description: "An Australian matrimonial platform for people serious about marriage - every community and faith. Free to join, no contract, no sales calls.",
   keywords: "Best Matrimonial Sites, Indian Matrimonial Sites, Best Matrimonial Sites Australia",
   h1: "Best Matrimonial Sites - Find Your Life Partner with Wedlock",
 };

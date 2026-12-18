@@ -7,7 +7,7 @@ import FAQ from '../../components/faqs/Faqs';
 const Faqs = () => {
   return (
     <div className=" font-Proxima-Nova-Regular z-10">
-      <div className="flex flex-col items-center justify-center py-12 gap-9 bg-[#E6F2F7] px-[16px]">
+      <div className="flex flex-col items-center justify-center py-8 gap-9 px-[16px]">
         <span className="text-blue-600 ">FAQs</span>
         {/* <h1 className="text-5xl font-semibold mt-4">FAQs</h1> */}
         {/* <h4 className="text-[#475467]">Have questions? We’re here to help.</h4> */}

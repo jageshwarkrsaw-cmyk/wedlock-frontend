@@ -6,9 +6,9 @@ const Community = () => {
   return (
     <div>
       <div className="space-y-4 md:space-y-6 bg-[#E6F2F7] pt-28 pb-10 md:pt-36 md:pb-16 px-4 md:px-24 text-center">
-        <h3 className="text-base font-semibold text-[#007EAF]">
+        {/* <h3 className="text-base font-semibold text-[#007EAF]">
           Last Updated On: 29 September 2026
-        </h3>
+        </h3> */}
         <h1 className=" text-2xl md:text-4xl font-semibold">Community Guidelines</h1>
         <p className="text-[#475467] text-md md:text-xl text-balance">
           To ensure a positive experience for everyone, we ask that all users adhere to our community guidelines. These guidelines are here to promote respect, <br /> integrity, and inclusivity on the platform and to protect the safety and privacy of all members.

@@ -45,7 +45,7 @@ const Mission = () => {
             stands the test of time.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white  rounded-lg p-6 shadow-lg flex justify-center items-center flex-col h-[235px]">
+            <div className="bg-white  rounded-lg p-6 shadow-lg flex justify-center items-center flex-col h-[auto]">
               <h2 className="text-2xl font-semibold mb-4 text-[#007EAF]">
                 Authenticity
               </h2>
@@ -54,7 +54,7 @@ const Mission = () => {
                 bring their true selves to every interaction
               </p>
             </div>
-            <div className="bg-white rounded-lg p-6 shadow-lg h-[235px] flex justify-center items-center flex-col">
+            <div className="bg-white rounded-lg p-6 shadow-lg h-[auto] flex justify-center items-center flex-col">
               <h2 className="text-2xl font-semibold mb-4 text-[#007EAF]">
                 Courage
               </h2>
@@ -63,7 +63,7 @@ const Mission = () => {
                 supporting each step with confidence.
               </p>
             </div>
-            <div className="bg-white text-[#007EAF] rounded-lg  sm:p-6 md:p-8 shadow-lg h-[235px] w-full max-w-xl mx-auto flex flex-col justify-center items-center px-4">
+            <div className="bg-white text-[#007EAF] rounded-lg  sm:p-6 md:p-8 shadow-lg h-[auto] w-full max-w-xl mx-auto flex-col justify-center items-center px-4">
   <h2 className="text-2xl font-semibold mb-4 text-[#007EAF]">
     Inclusivity
   </h2>

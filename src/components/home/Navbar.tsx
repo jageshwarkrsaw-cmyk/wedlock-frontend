@@ -107,7 +107,7 @@ const Navbar: React.FC = () => {
               </Link>
             </div>
 
-            <div className="text-white hidden md:flex pt-20 lg:pt-0">
+            <div className="text-white hidden md:flex pt-20 lg:pt-0 mt-8">
               <ul className="flex gap-8 text-[22px] font-Proxima-Nova-SemiBold">
                 <li>
                   <Link to="/services" className="text-[20px]" >Services</Link>
@@ -125,7 +125,7 @@ const Navbar: React.FC = () => {
               </ul>
             </div>
             
-            <div className="flex justify-center items-center gap-5 pt-2">
+            <div className="flex justify-center items-center gap-5 pt-2 mt-8">
               {accessToken ? (
                 <button className="flex items-center justify-center md:gap-3 md:text-[24px] text-white md:rounded-full rounded-3xl border-white font-bold border md:w-[170px] md:h-[69px] px-3 hidden">
                   Dashboard

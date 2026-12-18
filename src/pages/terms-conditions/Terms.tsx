@@ -4,7 +4,7 @@ import Nav from '../../components/Legal/Nav';
 const Terms = () => {
 
   const HeroData = {
-    updatedAt: `Last Updated On: 29 September 2026`,
+    // updatedAt: `Last Updated On: 29 September 2026`,
     title: "Terms and Conditions ",
     description:
       "We may change these Terms. When we do, we will publish the updated version on this page with a new version number and effective date, and a short summary of what changed. Where a change materially affects your rights we will tell you by email or in the app before it takes effect, and where the law requires it we will ask you to agree.",
